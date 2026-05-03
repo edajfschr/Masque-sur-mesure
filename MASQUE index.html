@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masque Sur Mesure</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Karla:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kraft: #D4B896;
+    --papier: #F2E8D9;
+    --creme: #FAF5ED;
+    --encre: #1C1510;
+    --encre-light: #3A2E24;
+    --brun: #7A5C3A;
+    --brun-light: #A07850;
+    --rouge-prix: #8B1A1A;
+    --border: #C4A882;
+    --muted: #9A8070;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–creme);
+color: var(–encre);
+font-family: ‘Karla’, sans-serif;
+min-height: 100vh;
+position: relative;
+}
+
+/* Texture papier kraft */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘400’ height=‘400’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.75’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘400’ height=‘400’ filter=‘url(%23n)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 0;
+opacity: 0.6;
+}
+
+/* Lignes de cahier subtiles */
+body::after {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: repeating-linear-gradient(
+180deg,
+transparent,
+transparent 31px,
+rgba(180,140,100,0.08) 32px
+);
+pointer-events: none;
+z-index: 0;
+}
+
+/* ── HEADER ── */
+header {
+position: relative;
+z-index: 1;
+border-bottom: 2px solid var(–encre);
+padding: 0;
+background: var(–papier);
+}
+
+.header-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1rem 2rem 0.8rem;
+border-bottom: 1px solid var(–border);
+}
+
+.header-tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.58rem;
+letter-spacing: 0.3em;
+color: var(–muted);
+text-transform: uppercase;
+}
+
+.header-main {
+text-align: center;
+padding: 2rem 2rem 1.5rem;
+}
+
+h1 {
+font-family: ‘Libre Baskerville’, serif;
+font-size: clamp(2.5rem, 7vw, 5rem);
+font-weight: 700;
+letter-spacing: -0.02em;
+line-height: 0.95;
+color: var(–encre);
+}
+
+h1 em {
+font-style: italic;
+font-weight: 400;
+color: var(–brun);
+}
+
+.header-desc {
+font-size: 0.9rem;
+color: var(–muted);
+margin-top: 0.8rem;
+font-style: italic;
+font-family: ‘Libre Baskerville’, serif;
+letter-spacing: 0.02em;
+}
+
+.header-divider {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 1rem;
+padding: 0.8rem 2rem;
+border-top: 1px solid var(–border);
+}
+
+.divider-line { flex: 1; height: 1px; background: var(–border); max-width: 120px; }
+.divider-dot { width: 5px; height: 5px; background: var(–brun); border-radius: 50%; }
+
+/* ── LAYOUT ── */
+.main {
+display: grid;
+grid-template-columns: 1fr 340px;
+gap: 0;
+max-width: 1100px;
+margin: 0 auto;
+position: relative;
+z-index: 1;
+min-height: calc(100vh - 200px);
+}
+
+/* ── CONFIGURATEUR ── */
+.configurator {
+padding: 2.5rem 2.5rem 2.5rem 2rem;
+border-right: 1px solid var(–border);
+}
+
+.section {
+margin-bottom: 2.5rem;
+opacity: 0;
+animation: fadeUp 0.5s ease forwards;
+}
+
+.section:nth-child(1) { animation-delay: 0.1s; }
+.section:nth-child(2) { animation-delay: 0.2s; }
+.section:nth-child(3) { animation-delay: 0.3s; }
+.section:nth-child(4) { animation-delay: 0.4s; }
+.section:nth-child(5) { animation-delay: 0.5s; }
+
+.section-header {
+display: flex;
+align-items: baseline;
+gap: 1rem;
+margin-bottom: 1rem;
+padding-bottom: 0.6rem;
+border-bottom: 1px solid var(–border);
+}
+
+.section-num {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+color: var(–muted);
+letter-spacing: 0.2em;
+min-width: 24px;
+}
+
+.section-title {
+font-family: ‘Libre Baskerville’, serif;
+font-size: 1rem;
+font-weight: 700;
+letter-spacing: 0.02em;
+flex: 1;
+}
+
+.section-price-range {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+color: var(–brun-light);
+letter-spacing: 0.1em;
+}
+
+/* OPTIONS GRID */
+.options-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+gap: 0.6rem;
+}
+
+.option-card {
+border: 1.5px solid var(–border);
+padding: 0.8rem 1rem;
+cursor: pointer;
+transition: all 0.2s;
+background: rgba(255,255,255,0.4);
+position: relative;
+}
+
+.option-card:hover {
+border-color: var(–encre);
+background: rgba(255,255,255,0.7);
+}
+
+.option-card.selected {
+border-color: var(–encre);
+background: var(–papier);
+box-shadow: inset 0 0 0 1px var(–encre);
+}
+
+.option-card.selected::after {
+content: ‘✓’;
+position: absolute;
+top: 0.4rem;
+right: 0.6rem;
+font-size: 0.7rem;
+color: var(–encre);
+font-family: ‘DM Mono’, monospace;
+}
+
+.option-swatch {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+margin-bottom: 0.5rem;
+border: 1px solid rgba(0,0,0,0.1);
+}
+
+.option-name {
+font-size: 0.85rem;
+font-weight: 500;
+color: var(–encre);
+margin-bottom: 0.15rem;
+line-height: 1.2;
+}
+
+.option-desc {
+font-size: 0.72rem;
+color: var(–muted);
+line-height: 1.4;
+font-style: italic;
+}
+
+.option-price {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+color: var(–rouge-prix);
+margin-top: 0.4rem;
+letter-spacing: 0.05em;
+}
+
+/* EXTRAS CHECKBOXES */
+.extras-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+gap: 0.5rem;
+}
+
+.extra-item {
+display: flex;
+align-items: center;
+gap: 0.7rem;
+border: 1.5px solid var(–border);
+padding: 0.7rem 0.9rem;
+cursor: pointer;
+transition: all 0.2s;
+background: rgba(255,255,255,0.4);
+user-select: none;
+}
+
+.extra-item:hover { border-color: var(–encre); background: rgba(255,255,255,0.7); }
+.extra-item.selected { border-color: var(–encre); background: var(–papier); }
+
+.extra-check {
+width: 16px;
+height: 16px;
+border: 1.5px solid var(–border);
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.6rem;
+transition: all 0.2s;
+}
+
+.extra-item.selected .extra-check {
+border-color: var(–encre);
+background: var(–encre);
+color: var(–creme);
+}
+
+.extra-info { flex: 1; }
+
+.extra-name {
+font-size: 0.82rem;
+font-weight: 500;
+color: var(–encre);
+}
+
+.extra-price {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+color: var(–rouge-prix);
+margin-top: 0.1rem;
+}
+
+/* DÉLAI */
+.delai-info {
+background: rgba(212,184,150,0.2);
+border: 1px solid var(–border);
+padding: 0.8rem 1rem;
+font-size: 0.82rem;
+color: var(–encre-light);
+font-style: italic;
+font-family: ‘Libre Baskerville’, serif;
+line-height: 1.6;
+}
+
+.delai-info strong {
+font-style: normal;
+color: var(–encre);
+}
+
+/* ── RÉCAPITULATIF ── */
+.recap {
+padding: 2rem 1.8rem;
+position: sticky;
+top: 0;
+height: fit-content;
+background: var(–papier);
+border-left: 1px solid var(–border);
+}
+
+.recap-title {
+font-family: ‘Libre Baskerville’, serif;
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+margin-bottom: 1.5rem;
+color: var(–brun);
+}
+
+/* MASQUE PREVIEW SVG */
+.mask-preview {
+width: 100%;
+display: flex;
+justify-content: center;
+margin-bottom: 1.5rem;
+min-height: 160px;
+align-items: center;
+}
+
+.mask-preview svg {
+filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+transition: all 0.5s ease;
+}
+
+/* LISTE RÉCAP */
+.recap-lines {
+display: flex;
+flex-direction: column;
+gap: 0;
+margin-bottom: 1.5rem;
+border: 1px solid var(–border);
+}
+
+.recap-line {
+display: flex;
+justify-content: space-between;
+align-items: baseline;
+padding: 0.55rem 0.8rem;
+border-bottom: 1px solid var(–border);
+transition: background 0.2s;
+}
+
+.recap-line:last-child { border-bottom: none; }
+.recap-line.active { background: rgba(212,184,150,0.2); }
+.recap-line.empty { opacity: 0.35; }
+
+.recap-line-label {
+font-size: 0.75rem;
+color: var(–muted);
+font-family: ‘DM Mono’, monospace;
+letter-spacing: 0.08em;
+font-size: 0.62rem;
+}
+
+.recap-line-value {
+font-size: 0.8rem;
+font-weight: 500;
+color: var(–encre);
+text-align: right;
+max-width: 140px;
+}
+
+.recap-line-price {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.7rem;
+color: var(–rouge-prix);
+margin-left: 0.5rem;
+white-space: nowrap;
+}
+
+/* DÉLAI RECAP */
+.recap-delai {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.62rem;
+letter-spacing: 0.1em;
+color: var(–muted);
+text-align: center;
+margin-bottom: 1rem;
+padding: 0.6rem;
+border: 1px dashed var(–border);
+}
+
+/* TOTAL */
+.recap-total {
+border: 2px solid var(–encre);
+padding: 1rem;
+display: flex;
+flex-direction: column;
+gap: 0.3rem;
+margin-bottom: 1rem;
+background: var(–creme);
+}
+
+.total-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.58rem;
+letter-spacing: 0.3em;
+color: var(–muted);
+text-transform: uppercase;
+}
+
+.total-amount {
+font-family: ‘Libre Baskerville’, serif;
+font-size: 2.2rem;
+font-weight: 700;
+color: var(–encre);
+line-height: 1;
+}
+
+.total-amount span {
+font-size: 1rem;
+color: var(–brun);
+font-weight: 400;
+}
+
+/* BTN COMMANDER */
+.btn-commander {
+width: 100%;
+background: var(–encre);
+color: var(–creme);
+border: none;
+padding: 1rem;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+margin-bottom: 0.5rem;
+}
+
+.btn-commander:hover { background: var(–encre-light); }
+.btn-commander:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.commander-note {
+font-size: 0.68rem;
+color: var(–muted);
+text-align: center;
+font-style: italic;
+font-family: ‘Libre Baskerville’, serif;
+}
+
+/* MODAL CONFIRMATION */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(28,21,16,0.7);
+backdrop-filter: blur(3px);
+z-index: 200;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 1rem;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+background: var(–creme);
+max-width: 460px;
+width: 100%;
+padding: 2.5rem;
+border: 2px solid var(–encre);
+position: relative;
+animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+from { opacity: 0; transform: scale(0.97) translateY(8px); }
+to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+position: absolute;
+top: 1rem;
+right: 1rem;
+background: none;
+border: 1px solid var(–border);
+width: 28px;
+height: 28px;
+cursor: pointer;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.7rem;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.2s;
+color: var(–encre);
+}
+
+.modal-close:hover { background: var(–encre); color: var(–creme); }
+
+.modal h2 {
+font-family: ‘Libre Baskerville’, serif;
+font-size: 1.6rem;
+margin-bottom: 0.3rem;
+}
+
+.modal-subtitle {
+font-style: italic;
+color: var(–muted);
+font-family: ‘Libre Baskerville’, serif;
+font-size: 0.85rem;
+margin-bottom: 1.5rem;
+}
+
+.modal-recap {
+background: var(–papier);
+border: 1px solid var(–border);
+padding: 1rem;
+margin-bottom: 1.5rem;
+font-size: 0.82rem;
+line-height: 2;
+}
+
+.modal-recap-row {
+display: flex;
+justify-content: space-between;
+border-bottom: 1px dotted var(–border);
+}
+
+.modal-recap-row:last-child { border-bottom: none; }
+
+.modal-total {
+font-family: ‘Libre Baskerville’, serif;
+font-size: 1.4rem;
+font-weight: 700;
+text-align: right;
+margin-bottom: 1.5rem;
+color: var(–rouge-prix);
+}
+
+.modal-form {
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+margin-bottom: 1rem;
+}
+
+.modal-form input {
+background: var(–papier);
+border: 1px solid var(–border);
+padding: 0.6rem 0.8rem;
+font-family: ‘Karla’, sans-serif;
+font-size: 0.85rem;
+color: var(–encre);
+outline: none;
+transition: border-color 0.2s;
+border-radius: 0;
+width: 100%;
+}
+
+.modal-form input:focus { border-color: var(–encre); }
+.modal-form input::placeholder { color: var(–muted); }
+
+.btn-confirmer {
+width: 100%;
+background: var(–encre);
+color: var(–creme);
+border: none;
+padding: 0.9rem;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+cursor: pointer;
+transition: opacity 0.2s;
+}
+
+.btn-confirmer:hover { opacity: 0.85; }
+
+/* CONFIRMATION SCREEN */
+.confirm-screen {
+text-align: center;
+padding: 1rem 0;
+}
+
+.confirm-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+.confirm-screen h3 {
+font-family: ‘Libre Baskerville’, serif;
+font-size: 1.4rem;
+margin-bottom: 0.5rem;
+}
+
+.confirm-ref {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.7rem;
+color: var(–muted);
+letter-spacing: 0.2em;
+margin-bottom: 1rem;
+}
+
+.confirm-screen p {
+font-size: 0.85rem;
+color: var(–muted);
+font-style: italic;
+font-family: ‘Libre Baskerville’, serif;
+line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+border-top: 1px solid var(–border);
+padding: 1.5rem 2rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.58rem;
+letter-spacing: 0.2em;
+color: var(–muted);
+position: relative;
+z-index: 1;
+background: var(–papier);
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+.main { grid-template-columns: 1fr; }
+.recap { position: relative; border-left: none; border-top: 2px solid var(–encre); }
+.configurator { padding: 1.5rem; border-right: none; }
+.options-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="header-top">
+    <span class="header-tag">Atelier · Fait à la main</span>
+    <span class="header-tag">Commande sur mesure</span>
+    <span class="header-tag">Délai variable</span>
+  </div>
+  <div class="header-main">
+    <h1>Masque<br><em>Sur Mesure</em></h1>
+    <p class="header-desc">Chaque masque est unique. Choisissez votre matière, votre couleur, vos finitions.</p>
+  </div>
+  <div class="header-divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- CONFIGURATEUR -->
+
+  <div class="configurator">
+
+```
+<!-- 01. MATIÈRE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Matière de base</span>
+    <span class="section-price-range">à partir de 15 €</span>
+  </div>
+  <div class="options-grid" id="opts-matiere">
+    <div class="option-card" data-group="matiere" data-value="alu" data-price="15" data-delai-fab="1" data-delai-sech="1" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:linear-gradient(135deg,#C8C8C8,#E8E8E8,#A0A0A0);"></div>
+      <div class="option-name">Aluminium</div>
+      <div class="option-desc">Léger, métallique, froid au toucher</div>
+      <div class="option-price">+ 15,00 €</div>
+    </div>
+    <div class="option-card" data-group="matiere" data-value="platre" data-price="28" data-delai-fab="3" data-delai-sech="1" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:linear-gradient(135deg,#F0EDE8,#E0DAD0);"></div>
+      <div class="option-name">Plâtre</div>
+      <div class="option-desc">Dense, minéral, séchage rapide</div>
+      <div class="option-price">+ 28,00 €</div>
+    </div>
+    <div class="option-card" data-group="matiere" data-value="pate" data-price="22" data-delai-fab="2" data-delai-sech="3" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:linear-gradient(135deg,#D4A090,#C08070);"></div>
+      <div class="option-name">Pâte durcissante</div>
+      <div class="option-desc">Organique, malléable, séchage long</div>
+      <div class="option-price">+ 22,00 €</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02. COULEUR -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Couleur de base</span>
+    <span class="section-price-range">0 € – 18 €</span>
+  </div>
+  <div class="options-grid" id="opts-couleur">
+    <div class="option-card" data-group="couleur" data-value="naturelle" data-price="0" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:linear-gradient(135deg,#E8E0D0,#D0C8B8);"></div>
+      <div class="option-name">Naturelle</div>
+      <div class="option-desc">La matière brute, sans ajout</div>
+      <div class="option-price">inclus</div>
+    </div>
+    <div class="option-card" data-group="couleur" data-value="uni" data-price="8" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:linear-gradient(135deg,#4A6080,#8090A8);"></div>
+      <div class="option-name">Couleur unie</div>
+      <div class="option-desc">Une teinte au choix, appliquée à la main</div>
+      <div class="option-price">+ 8,00 €</div>
+    </div>
+    <div class="option-card" data-group="couleur" data-value="degrade" data-price="13" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:linear-gradient(135deg,#C04060,#8060A0,#4080C0);"></div>
+      <div class="option-name">Dégradé</div>
+      <div class="option-desc">Transition entre deux teintes</div>
+      <div class="option-price">+ 13,00 €</div>
+    </div>
+    <div class="option-card" data-group="couleur" data-value="motif" data-price="18" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:repeating-linear-gradient(45deg,#C8A860,#C8A860 4px,#1C1510 4px,#1C1510 8px);"></div>
+      <div class="option-name">Motif peint</div>
+      <div class="option-desc">Motif dessiné à la main, au choix</div>
+      <div class="option-price">+ 18,00 €</div>
+    </div>
+  </div>
+</div>
+
+<!-- 03. MAQUILLAGE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">Maquillage du masque</span>
+    <span class="section-price-range">0 € – 20 €</span>
+  </div>
+  <div class="options-grid" id="opts-maquillage">
+    <div class="option-card" data-group="maquillage" data-value="aucun" data-price="0" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:#F2E8D9; border: 1px dashed #C4A882;"></div>
+      <div class="option-name">Aucun</div>
+      <div class="option-desc">Le masque reste nu, sans ajout</div>
+      <div class="option-price">inclus</div>
+    </div>
+    <div class="option-card" data-group="maquillage" data-value="simple" data-price="10" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:linear-gradient(135deg,#F0C0A0,#D09080);"></div>
+      <div class="option-name">Simple</div>
+      <div class="option-desc">Contours des yeux, lèvres tracées</div>
+      <div class="option-price">+ 10,00 €</div>
+    </div>
+    <div class="option-card" data-group="maquillage" data-value="elabore" data-price="20" onclick="selectOption(this)">
+      <div class="option-swatch" style="background:linear-gradient(135deg,#8B1A1A,#C04070,#4A2080);"></div>
+      <div class="option-name">Élaboré</div>
+      <div class="option-desc">Maquillage complet, travaillé, contrasté</div>
+      <div class="option-price">+ 20,00 €</div>
+    </div>
+  </div>
+</div>
+
+<!-- 04. EXTRAS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">Finitions & extras</span>
+    <span class="section-price-range">à la pièce</span>
+  </div>
+  <div class="extras-grid">
+    <div class="extra-item" data-extra="cils" data-price="6" onclick="toggleExtra(this)">
+      <div class="extra-check">✓</div>
+      <div class="extra-info">
+        <div class="extra-name">Cils posés</div>
+        <div class="extra-price">+ 6,00 €</div>
+      </div>
+    </div>
+    <div class="extra-item" data-extra="strass" data-price="8" onclick="toggleExtra(this)">
+      <div class="extra-check">✓</div>
+      <div class="extra-info">
+        <div class="extra-name">Strass</div>
+        <div class="extra-price">+ 8,00 €</div>
+      </div>
+    </div>
+    <div class="extra-item" data-extra="bijoux" data-price="12" onclick="toggleExtra(this)">
+      <div class="extra-check">✓</div>
+      <div class="extra-info">
+        <div class="extra-name">Bijoux / ornements</div>
+        <div class="extra-price">+ 12,00 €</div>
+      </div>
+    </div>
+    <div class="extra-item" data-extra="vernis" data-price="5" onclick="toggleExtra(this)">
+      <div class="extra-check">✓</div>
+      <div class="extra-info">
+        <div class="extra-name">Vernis de finition</div>
+        <div class="extra-price">+ 5,00 €</div>
+      </div>
+    </div>
+    <div class="extra-item" data-extra="plumes" data-price="9" onclick="toggleExtra(this)">
+      <div class="extra-check">✓</div>
+      <div class="extra-info">
+        <div class="extra-name">Plumes</div>
+        <div class="extra-price">+ 9,00 €</div>
+      </div>
+    </div>
+    <div class="extra-item" data-extra="lacet" data-price="3" onclick="toggleExtra(this)">
+      <div class="extra-check">✓</div>
+      <div class="extra-info">
+        <div class="extra-name">Lacet de maintien</div>
+        <div class="extra-price">+ 3,00 €</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05. DÉLAI -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Délai estimé</span>
+  </div>
+  <div class="delai-info" id="delai-info">
+    Sélectionnez une matière pour estimer le délai de fabrication.
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- RÉCAPITULATIF -->
+
+  <div class="recap">
+    <div class="recap-title">— Votre commande —</div>
+
+```
+<!-- SVG MASQUE PREVIEW -->
+<div class="mask-preview" id="mask-preview">
+  <svg id="mask-svg" width="160" height="130" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="mg" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#E8E0D0"/>
+        <stop offset="100%" stop-color="#C8C0B0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="80" cy="65" rx="68" ry="58" fill="url(#mg)" stroke="#C4A882" stroke-width="1.5"/>
+    <ellipse cx="80" cy="65" rx="68" ry="58" fill="none" stroke="#C4A882" stroke-width="0.5" stroke-dasharray="4 4"/>
+    <!-- yeux fermés / neutres -->
+    <line x1="52" y1="50" x2="68" y2="50" stroke="#9A8070" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="92" y1="50" x2="108" y2="50" stroke="#9A8070" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- nez -->
+    <path d="M80 58 L75 70 Q80 74 85 70 Z" fill="#9A8070" fill-opacity="0.2"/>
+    <!-- bouche neutre -->
+    <line x1="68" y1="82" x2="92" y2="82" stroke="#9A8070" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- trous -->
+    <circle cx="6" cy="65" r="3" fill="#C4A882"/>
+    <circle cx="154" cy="65" r="3" fill="#C4A882"/>
+    <!-- texte neutre -->
+    <text x="80" y="115" text-anchor="middle" font-family="'DM Mono', monospace" font-size="7" fill="#9A8070" letter-spacing="3">NEUTRE</text>
+  </svg>
+</div>
+
+<div class="recap-lines">
+  <div class="recap-line empty" id="rl-matiere">
+    <span class="recap-line-label">MATIÈRE</span>
+    <div style="display:flex;align-items:baseline;gap:0.3rem;">
+      <span class="recap-line-value" id="rv-matiere">—</span>
+      <span class="recap-line-price" id="rp-matiere"></span>
+    </div>
+  </div>
+  <div class="recap-line empty" id="rl-couleur">
+    <span class="recap-line-label">COULEUR</span>
+    <div style="display:flex;align-items:baseline;gap:0.3rem;">
+      <span class="recap-line-value" id="rv-couleur">—</span>
+      <span class="recap-line-price" id="rp-couleur"></span>
+    </div>
+  </div>
+  <div class="recap-line empty" id="rl-maquillage">
+    <span class="recap-line-label">MAQUILLAGE</span>
+    <div style="display:flex;align-items:baseline;gap:0.3rem;">
+      <span class="recap-line-value" id="rv-maquillage">—</span>
+      <span class="recap-line-price" id="rp-maquillage"></span>
+    </div>
+  </div>
+  <div class="recap-line empty" id="rl-extras">
+    <span class="recap-line-label">EXTRAS</span>
+    <div style="display:flex;align-items:baseline;gap:0.3rem;">
+      <span class="recap-line-value" id="rv-extras">—</span>
+      <span class="recap-line-price" id="rp-extras"></span>
+    </div>
+  </div>
+</div>
+
+<div class="recap-delai" id="recap-delai">DÉLAI : —</div>
+
+<div class="recap-total">
+  <div class="total-label">Total estimé</div>
+  <div class="total-amount" id="total-amount">0,00 <span>€</span></div>
+</div>
+
+<button class="btn-commander" id="btn-commander" onclick="openModal()" disabled>
+  Passer commande
+</button>
+<p class="commander-note">Commande confirmée par l'artisan sous 48h</p>
+```
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-inner">
+      <h2>Confirmer<br><em style="font-family:'Libre Baskerville',serif;font-style:italic;color:var(--brun)">la commande</em></h2>
+      <p class="modal-subtitle">Vérifiez votre sélection avant de valider.</p>
+      <div class="modal-recap" id="modal-recap"></div>
+      <div class="modal-total" id="modal-total"></div>
+      <div class="modal-form">
+        <input type="text" placeholder="Votre nom" id="f-nom">
+        <input type="text" placeholder="Contact (email ou téléphone)" id="f-contact">
+        <input type="text" placeholder="Note ou précision (facultatif)" id="f-note">
+      </div>
+      <button class="btn-confirmer" onclick="confirmerCommande()">Valider la commande →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>MASQUE SUR MESURE</span>
+  <span>Fabrication artisanale · Pièce unique</span>
+  <span>Atelier Séminaire · Arts Plastiques</span>
+</footer>
+
+<script>
+const state = {
+  matiere: null,
+  couleur: null,
+  maquillage: null,
+  extras: new Set()
+};
+
+const matiereColors = {
+  alu: { fill0: '#C8C8C8', fill1: '#A0A0A0', stroke: '#909090' },
+  platre: { fill0: '#F0EDE8', fill1: '#D8D4CE', stroke: '#C4B8A8' },
+  pate: { fill0: '#D4A090', fill1: '#C08070', stroke: '#A06858' }
+};
+
+function selectOption(el) {
+  const group = el.dataset.group;
+  document.querySelectorAll(`[data-group="${group}"]`).forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state[group] = { value: el.dataset.value, price: parseFloat(el.dataset.price), label: el.querySelector('.option-name').textContent };
+  if (group === 'matiere') {
+    state.delaiF = parseInt(el.dataset.delaiF || el.dataset['delaiFab']);
+    state.delaiS = parseInt(el.dataset.delaiS || el.dataset['delaiSech']);
+    updateDelai();
+    updateMaskColor();
+  }
+  updateRecap();
+}
+
+function toggleExtra(el) {
+  const key = el.dataset.extra;
+  if (state.extras.has(key)) {
+    state.extras.delete(key);
+    el.classList.remove('selected');
+  } else {
+    state.extras.add(key);
+    el.classList.add('selected');
+  }
+  updateRecap();
+}
+
+function updateMaskColor() {
+  if (!state.matiere) return;
+  const c = matiereColors[state.matiere.value];
+  if (!c) return;
+  const svg = document.getElementById('mask-svg');
+  // Update gradient stops
+  const stops = svg.querySelectorAll('stop');
+  if (stops[0]) stops[0].setAttribute('stop-color', c.fill0);
+  if (stops[1]) stops[1].setAttribute('stop-color', c.fill1);
+  // Update stroke
+  svg.querySelectorAll('ellipse').forEach(e => {
+    if (e.getAttribute('stroke')) e.setAttribute('stroke', c.stroke);
+  });
+}
+
+function updateDelai() {
+  if (!state.matiere) return;
+  const fab = state.delaiF;
+  const sech = state.delaiS;
+  const total = fab + sech;
+  const msg = `<strong>Matière : ${state.matiere.label}</strong><br>
+    Fabrication : ${fab} jour${fab > 1 ? 's' : ''} · Séchage : ${sech} jour${sech > 1 ? 's' : ''}<br>
+    <em>Délai total estimé : ${total} à ${total + 1} jour${total > 1 ? 's' : ''} ouvrés</em>`;
+  document.getElementById('delai-info').innerHTML = msg;
+  document.getElementById('recap-delai').textContent = `DÉLAI ESTIMÉ : ${total}–${total + 1} JOUR${total > 1 ? 'S' : ''}`;
+}
+
+function updateRecap() {
+  let total = 0;
+
+  // Matière
+  if (state.matiere) {
+    total += state.matiere.price;
+    setLine('matiere', state.matiere.label, state.matiere.price, true);
+  } else {
+    setLine('matiere', '—', null, false);
+  }
+
+  // Couleur
+  if (state.couleur) {
+    total += state.couleur.price;
+    setLine('couleur', state.couleur.label, state.couleur.price, true);
+  } else {
+    setLine('couleur', '—', null, false);
+  }
+
+  // Maquillage
+  if (state.maquillage) {
+    total += state.maquillage.price;
+    setLine('maquillage', state.maquillage.label, state.maquillage.price, true);
+  } else {
+    setLine('maquillage', '—', null, false);
+  }
+
+  // Extras
+  let extrasTotal = 0;
+  const extraNames = [];
+  document.querySelectorAll('.extra-item.selected').forEach(el => {
+    extrasTotal += parseFloat(el.dataset.price);
+    extraNames.push(el.querySelector('.extra-name').textContent);
+  });
+  if (extraNames.length > 0) {
+    total += extrasTotal;
+    setLine('extras', extraNames.join(', '), extrasTotal, true);
+  } else {
+    setLine('extras', '—', null, false);
+  }
+
+  // Total
+  document.getElementById('total-amount').innerHTML = `${total.toFixed(2).replace('.', ',')} <span>€</span>`;
+
+  // Enable commander
+  const canOrder = state.matiere && state.couleur && state.maquillage;
+  document.getElementById('btn-commander').disabled = !canOrder;
+}
+
+function setLine(key, label, price, active) {
+  const line = document.getElementById(`rl-${key}`);
+  const val = document.getElementById(`rv-${key}`);
+  const pr = document.getElementById(`rp-${key}`);
+  val.textContent = label;
+  if (price !== null && price > 0) {
+    pr.textContent = `+${price.toFixed(2).replace('.', ',')} €`;
+  } else if (price === 0) {
+    pr.textContent = 'inclus';
+  } else {
+    pr.textContent = '';
+  }
+  line.classList.toggle('active', active);
+  line.classList.toggle('empty', !active);
+}
+
+function openModal() {
+  const recap = document.getElementById('modal-recap');
+  const rows = [
+    ['Matière', state.matiere?.label, state.matiere?.price],
+    ['Couleur', state.couleur?.label, state.couleur?.price],
+    ['Maquillage', state.maquillage?.label, state.maquillage?.price],
+  ];
+  let extraNames = [], extrasTotal = 0;
+  document.querySelectorAll('.extra-item.selected').forEach(el => {
+    extrasTotal += parseFloat(el.dataset.price);
+    extraNames.push(el.querySelector('.extra-name').textContent);
+  });
+  if (extraNames.length) rows.push(['Extras', extraNames.join(', '), extrasTotal]);
+
+  let total = 0;
+  recap.innerHTML = rows.map(([label, val, price]) => {
+    if (!val) return '';
+    total += price || 0;
+    return `<div class="modal-recap-row">
+      <span style="color:var(--muted);font-size:0.75rem;">${label}</span>
+      <span>${val} ${price > 0 ? `<span style="color:var(--rouge-prix);font-family:'DM Mono',monospace;font-size:0.7rem;">+${price.toFixed(2).replace('.',',')} €</span>` : ''}</span>
+    </div>`;
+  }).join('');
+
+  document.getElementById('modal-total').textContent = `Total : ${total.toFixed(2).replace('.', ',')} €`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function closeModalOutside(e) { if (e.target.id === 'modal') closeModal(); }
+
+function confirmerCommande() {
+  const nom = document.getElementById('f-nom').value.trim();
+  if (!nom) { alert('Merci d\'indiquer votre nom.'); return; }
+  const ref = 'MSM-' + Date.now().toString().slice(-6);
+  document.getElementById('modal-inner').innerHTML = `
+    <div class="confirm-screen">
+      <div class="confirm-icon">✦</div>
+      <h3>Commande reçue</h3>
+      <div class="confirm-ref">Réf. ${ref}</div>
+      <p>Merci ${nom}.<br>Votre masque sur mesure sera confirmé<br>par l'artisan sous 48 heures.</p>
+    </div>
+  `;
+}
+
+// Init
+updateRecap();
+</script>
+
+</body>
+</html>
